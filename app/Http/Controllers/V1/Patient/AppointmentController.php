@@ -129,7 +129,7 @@ class AppointmentController extends BaseController
         if (!$appointment) {
             return $this->error([], "Appointment not found.", 404);
         }
-        if ($appointment->status !== AppointmentStatus::Pending || $appointment->status !== AppointmentStatus::Confirmed) {
+        if ($appointment->status !== AppointmentStatus::Pending->value || $appointment->status !== AppointmentStatus::Confirmed->value) {
             return $this->error([], "Appointment cannot be cancelled.", 400);
         }
         $appointment->status = AppointmentStatus::Cancelled->value;
