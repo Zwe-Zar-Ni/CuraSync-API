@@ -24,7 +24,7 @@ class AppointmentController extends BaseController
     public function index(Request $request): JsonResponse
     {
         $doctorId = $this->getDoctorId($request);
-        $query = Appointment::where('doctor_id', $doctorId);
+        $query = Appointment::where('doctor_id', $doctorId)->with('patient.user');
         if ($request->filled('date')) {
             $query->whereDate('date', $request->date);
         }
@@ -81,9 +81,9 @@ class AppointmentController extends BaseController
         }
 
         if (
-            $appointment->status == AppointmentStatus::Completed
-            || $appointment->status == AppointmentStatus::Cancelled
-            || $appointment->status == AppointmentStatus::NoShow
+            $appointment->status == AppointmentStatus::Completed->value
+            || $appointment->status == AppointmentStatus::Cancelled->value
+            || $appointment->status == AppointmentStatus::NoShow->value
         ) {
             return $this->error([], "Appointment cannot be updated.", 400);
         }
