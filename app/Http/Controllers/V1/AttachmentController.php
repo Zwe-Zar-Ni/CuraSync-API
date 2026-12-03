@@ -5,17 +5,29 @@ namespace App\Http\Controllers\V1;
 use App\Http\Controllers\BaseController;
 use Illuminate\Http\Request;
 use App\Models\Attachment;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class AttachmentController extends BaseController
 {
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'file' => 'required|file|max:2048', // Max file size of 2MB
             'type' => 'required|string|in:profiles,certificates,other',
         ]);
 
-        $path = $request->file('file')->store($request->input('type'), 'public');
+        $file = $validated['file'];
+        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+        $path = "{$validated['type']}" . "/{$filename}";
+
+        Storage::disk('supabase')->putFileAs(
+            dirname($path),
+            $file,
+            basename($path),
+            ['visibility' => 'public']
+        );
+
         if ($path) {
             $mimeType = $request->file('file')->getMimeType();
             $attachment = Attachment::create([

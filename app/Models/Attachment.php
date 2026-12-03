@@ -12,7 +12,7 @@ class Attachment extends Model
     protected function url(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $value ? env('APP_URL', 'https://cura.solvere.website') . '/storage/' . $value : null,
+            get: fn($value) => $value ? 'https://pmpiucxklxbjquomgvas.supabase.co/storage/v1/object/public/attachments/' . $value : null,
         );
     }
 }
