@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnDelete();
             $table->string('name');
-            $table->enum('severity', ['MILD', 'MODERATE', 'SEVERE']);
+            $table->string('severity'); //? ['MILD', 'MODERATE', 'SEVERE']
             $table->string('note')->nullable();
             $table->timestamps();
         });

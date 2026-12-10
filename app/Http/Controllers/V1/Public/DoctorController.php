@@ -51,12 +51,12 @@ class DoctorController extends BaseController
         if (strlen($q) < 3) {
             return $this->error('Query too short', 400);
         }
-        $specializations = Specialization::where('name', 'like', '%' . $q . '%')->orWhere('description', 'like', '%' . $q . '%')->get();
+        $specializations = Specialization::where('name', 'ILIKE', '%' . $q . '%')->orWhere('description', 'ILIKE', '%' . $q . '%')->get();
 
         $doctors = Doctor::whereActive()->whereHas('specializations', function ($query) use ($specializations) {
             $query->whereIn('specialization_id', $specializations->pluck('id'));
         })->orWhereHas('user', function ($query) use ($q) {
-            $query->where('name', 'like', '%' . $q . '%')->orWhere('bio', 'like', '%' . $q . '%');
+            $query->where('name', 'ILIKE', '%' . $q . '%')->orWhere('bio', 'ILIKE', '%' . $q . '%');
         })->with('user')->limit(10)->get();
 
         return $this->success([

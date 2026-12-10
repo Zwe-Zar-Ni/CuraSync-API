@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('doctor_id')->constrained()->cascadeOnDelete();
             $table->date('date');
-            $table->enum('type', ['UNAVAILABLE', 'CUSTOM_HOURS']);
+            $table->string('type'); //? ['UNAVAILABLE', 'CUSTOM_HOURS']
             $table->time('start_time')->nullable();
             $table->time('end_time')->nullable();
             $table->unsignedTinyInteger('slot_duration_minutes')->default(15);

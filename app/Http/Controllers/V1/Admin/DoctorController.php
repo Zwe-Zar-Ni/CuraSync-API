@@ -17,7 +17,7 @@ class DoctorController extends BaseController
         $query = Doctor::with('user')->latest();
         if ($request->filled('search')) {
             $query->whereHas('user', function ($query) use ($request) {
-                $query->where('name', 'like', '%' . $request->search . '%');
+                $query->where('name', 'ILIKE', '%' . $request->search . '%');
             });
         }
         if ($request->filled('status')) {

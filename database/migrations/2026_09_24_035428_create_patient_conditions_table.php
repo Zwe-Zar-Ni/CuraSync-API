@@ -16,16 +16,7 @@ return new class extends Migration
             $table->foreignId('patient_id')->constrained()->cascadeOnDelete();
             $table->string('name');
             $table->date('diagnosis_date')->nullable();
-            $table->enum('status', [
-                'ACTIVE',
-                'INACTIVE',
-                'RESOLVED',
-                'REMISSION',
-                'RECURRENCE',
-                'CONFIRMED',
-                'PROVISIONAL',
-                'REFUTED',
-            ]);
+            $table->string('status'); //? ['ACTIVE', 'INACTIVE', 'RESOLVED', 'REMISSION', 'RECURRENCE', 'CONFIRMED','PROVISIONAL','REFUTED',]
             $table->string('note')->nullable();
             $table->timestamps();
         });

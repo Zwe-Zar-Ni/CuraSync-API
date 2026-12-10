@@ -25,10 +25,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('doctor_id')->constrained()->cascadeOnDelete();
             $table->foreignId('doctor_schedule_id')->nullable()->constrained()->nullOnDelete();
-            $table->enum('request_type', ['CREATE', 'UPDATE', 'DELETE']);
-            $table->json('data')->nullable(); // ? Data to be applied to doctor_schedules
+            $table->string('request_type'); //? ['CREATE', 'UPDATE', 'DELETE']
+            $table->jsonb('data')->nullable(); // ? Data to be applied to doctor_schedules
             $table->string('doctor_note')->nullable();
-            $table->enum('status', ['PENDING', 'APPROVED', 'REJECTED']);
+            $table->string('status'); //? ['PENDING', 'APPROVED', 'REJECTED']
             $table->string('admin_note')->nullable();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamp('reviewed_at')->nullable();

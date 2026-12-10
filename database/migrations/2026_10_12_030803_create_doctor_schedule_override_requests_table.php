@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('doctor_schedule_override_requests', function (Blueprint $table) {
             $table->id();
             $table->foreignId('doctor_id')->constrained()->cascadeOnDelete();
-            $table->enum('request_type', ['CREATE', 'UPDATE', 'DELETE']);
-            $table->json('data')->nullable(); // ? Data to be applied to doctor_schedule_overrides
+            $table->string('request_type'); //?  ['CREATE', 'UPDATE', 'DELETE']
+            $table->jsonb('data')->nullable(); // ? Data to be applied to doctor_schedule_overrides
             $table->string('doctor_note')->nullable();
-            $table->enum('status', ['PENDING', 'APPROVED', 'REJECTED']);
+            $table->string('status'); //? ['PENDING', 'APPROVED', 'REJECTED']
             $table->string('admin_note')->nullable();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamp('reviewed_at')->nullable();
